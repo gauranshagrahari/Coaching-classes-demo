@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>शिखर कोचिंग | India's Premier Institute for JEE/NEET</title>
+  <!-- Tailwind + Font Awesome + Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    /* Keyframe animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+      100% { transform: translateY(0px); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+
+    /* Utility animation classes */
+    .hover-scale-grow {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-scale-grow:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+    }
+    .btn-pulse {
+      animation: pulseGlow 2s infinite;
+    }
+    .float-icon {
+      animation: float 3s ease-in-out infinite;
+    }
+    .shimmer-bg {
+      background: linear-gradient(90deg, #f0f9ff 0%, #e0f2fe 50%, #f0f9ff 100%);
+      background-size: 200% 100%;
+      animation: shimmer 3s infinite;
+    }
+
+    /* Scroll reveal */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .scroll-reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .stagger-children > * {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .stagger-children.revealed > *:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+    .stagger-children.revealed > *:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+    .stagger-children.revealed > *:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+    .stagger-children.revealed > *:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+
+    .counter-value {
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+    }
+    .faq-question.active i {
+      transform: rotate(180deg);
+    }
+    .faq-question.active + .faq-answer {
+      max-height: 300px;
+    }
+    .whatsapp-float {
+      transition: all 0.2s;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background: #25D366;
+    }
+    /* Hero minimal animation */
+    .hero-fade {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease forwards;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-800 overflow-x-hidden">
+
+  <!-- STICKY NAVBAR -->
+  <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-blue-100/50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center py-3 md:py-4">
+        <div class="flex items-center space-x-2">
+          <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-xl p-2 shadow-md float-icon"><i class="fas fa-graduation-cap text-xl"></i></div>
+          <span class="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-blue-800 to-indigo-700 bg-clip-text text-transparent">शिखर</span>
+          <span class="hidden sm:inline font-semibold text-gray-600 text-sm">Coaching</span>
+        </div>
+        <div class="hidden md:flex space-x-7 text-sm font-semibold">
+          <a href="#home" class="hover:text-blue-600 transition">Home</a><a href="#courses" class="hover:text-blue-600">Courses</a><a href="#results" class="hover:text-blue-600">Results</a><a href="#faculty" class="hover:text-blue-600">Faculty</a><a href="#contact" class="hover:text-blue-600">Contact</a>
+          <button onclick="openDemoModal()" class="bg-blue-600 text-white px-5 py-2 rounded-full text-sm shadow-md hover:shadow-lg transition-all hover:bg-blue-700 btn-pulse">Free Demo</button>
+        </div>
+        <button id="menu-btn" class="block md:hidden text-gray-700 focus:outline-none"><i class="fas fa-bars text-2xl"></i></button>
+      </div>
+      <div id="mobile-menu" class="hidden md:hidden pb-5 space-y-3 text-base font-medium">
+        <a href="#home" class="block py-1">Home</a><a href="#courses" class="block">Courses</a><a href="#results" class="block">Results</a><a href="#faculty" class="block">Faculty</a><a href="#contact" class="block">Contact</a>
+        <button onclick="openDemoModal()" class="w-full bg-blue-50 text-blue-700 py-2 rounded-full font-bold">📘 Book Free Demo</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION - minimal animation -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-r from-blue-900 to-indigo-900">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Indian students studying" class="w-full h-full object-cover opacity-30">
+      <div class="absolute inset-0 bg-gradient-to-r from-blue-950/70 to-indigo-950/60"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-5 py-20 md:py-28 text-center md:text-left md:flex md:items-center md:justify-between">
+      <div class="md:w-3/5 space-y-5 hero-fade">
+        <div class="inline-flex bg-white/20 backdrop-blur-sm rounded-full px-4 py-1 text-sm font-medium text-white"><i class="fas fa-trophy mr-2"></i> 15+ Years of Excellence</div>
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-white">Aapki Safalta <br>Yahin Se Shuru Hoti Hai</h1>
+        <p class="text-xl text-blue-100 font-medium">🏆 Top Results | 👨‍🏫 IIT/NIT Faculties | 📚 98% Success Rate</p>
+        <div class="flex flex-wrap gap-4 pt-3">
+          <button onclick="openDemoModal()" class="bg-white text-blue-800 font-bold px-7 py-3 rounded-full shadow-xl hover:shadow-2xl transition flex items-center gap-2"><i class="fas fa-calendar-alt"></i> Book Free Demo Class</button>
+          <a href="https://wa.me/917897464377?text=Hello%2C%20I%20want%20admission%20details" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-3 rounded-full shadow transition flex items-center gap-2"><i class="fab fa-whatsapp text-xl"></i> WhatsApp Now</a>
+        </div>
+        <div class="flex flex-wrap gap-3 mt-4">
+          <span class="bg-yellow-400 text-gray-800 px-4 py-1.5 rounded-full text-sm font-semibold"><i class="fas fa-chair"></i> Limited Seats</span>
+          <span class="bg-blue-700/70 text-white px-4 py-1.5 rounded-full text-sm"><i class="fas fa-chalkboard-user"></i> 10+ Years Experience</span>
+          <span class="bg-indigo-800/70 text-white px-4 py-1.5 rounded-full text-sm"><i class="fas fa-user-check"></i> Parents' Trust Choice</span>
+        </div>
+      </div>
+      <div class="hidden md:block md:w-2/5 mt-10 md:mt-0 hero-fade" style="animation-delay: 0.2s;">
+        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="rounded-2xl shadow-2xl border-4 border-white/20 hover:scale-105 transition duration-500" alt="success students">
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS COUNTERS SECTION -->
+  <section class="py-12 bg-gradient-to-r from-blue-50 to-indigo-50">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="stat-card scroll-reveal"><div class="text-4xl font-black text-blue-700"><span class="counter-value" data-target="15">0</span>+</div><p class="text-gray-600">Years Experience</p></div>
+        <div class="stat-card scroll-reveal"><div class="text-4xl font-black text-blue-700"><span class="counter-value" data-target="10500">0</span>+</div><p class="text-gray-600">Students Trained</p></div>
+        <div class="stat-card scroll-reveal"><div class="text-4xl font-black text-blue-700"><span class="counter-value" data-target="98">0</span>%</div><p class="text-gray-600">Success Rate</p></div>
+        <div class="stat-card scroll-reveal"><div class="text-4xl font-black text-blue-700"><span class="counter-value" data-target="45">0</span>+</div><p class="text-gray-600">Expert Faculty</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES OFFERED -->
+  <section id="courses" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-14 scroll-reveal"><h2 class="text-3xl md:text-4xl font-extrabold">📖 Our <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Premium Courses</span></h2><div class="w-24 h-1 bg-blue-600 mx-auto mt-3 rounded-full"></div><p class="text-gray-500 mt-4">Designed by IITians & NIT alumni</p></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 stagger-children">
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg border border-gray-100 hover-scale-grow"><i class="fas fa-atom text-5xl text-blue-600 mb-4 float-icon"></i><h3 class="font-black text-xl">JEE (Main+Adv)</h3><p class="text-gray-500 text-sm">2 Year Integrated + Droppers</p><span class="inline-block mt-3 bg-blue-100 text-blue-800 px-4 py-1 rounded-full text-xs font-bold">Limited Seats</span></div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg border border-gray-100 hover-scale-grow"><i class="fas fa-heartbeat text-5xl text-rose-500 mb-4 float-icon"></i><h3 class="font-black text-xl">NEET (UG)</h3><p class="text-gray-500">Biology Specialization</p><span class="inline-block mt-3 bg-green-100 text-green-700 px-4 py-1 rounded-full text-xs font-bold">Scholarship Available</span></div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg border border-gray-100 hover-scale-grow"><i class="fas fa-chalkboard text-5xl text-amber-500 mb-4 float-icon"></i><h3 class="font-black text-xl">Foundation (8-10)</h3><p class="text-gray-500">Olympiad + NTSE prep</p><span class="inline-block mt-3 bg-purple-100 text-purple-700 px-4 py-1 rounded-full text-xs font-bold">Early Bird 20% off</span></div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg border border-gray-100 hover-scale-grow"><i class="fas fa-chart-line text-5xl text-emerald-500 mb-4 float-icon"></i><h3 class="font-black text-xl">Board Booster</h3><p class="text-gray-500">CBSE/ICSE Crash Course</p><span class="inline-block mt-3 bg-orange-100 text-orange-700 px-4 py-1 rounded-full text-xs font-bold">Weekend Batches</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION -->
+  <section id="results" class="py-20 bg-gradient-to-b from-gray-50 to-white">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-12 scroll-reveal"><h2 class="text-3xl md:text-4xl font-extrabold">🏅 Topper Results 2024</h2><p class="text-gray-500">Our stars keep shining brighter every year</p></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 stagger-children">
+        <div class="bg-white rounded-2xl p-6 text-center shadow-xl hover:shadow-2xl transition-all duration-300 border border-blue-100 relative overflow-hidden hover-scale-grow"><div class="absolute top-0 right-0 bg-yellow-400 text-xs px-3 py-1 rounded-bl-xl font-bold">AIR 47</div><img src="https://randomuser.me/api/portraits/women/68.jpg" class="w-28 h-28 rounded-full mx-auto object-cover border-4 border-blue-500 shadow"><h3 class="font-bold text-2xl mt-3">Riya Sharma</h3><p class="text-blue-700 font-bold">JEE Advanced AIR 47</p><p class="text-gray-600">98.6% | Maths 100/100</p><div class="mt-3 bg-blue-50 inline-block px-4 py-1 rounded-full text-sm"><i class="fas fa-star text-yellow-500"></i> State Topper</div></div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-xl hover:shadow-2xl transition hover-scale-grow"><img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-28 h-28 rounded-full mx-auto object-cover border-4 border-blue-500"><h3 class="font-bold text-2xl mt-3">Arjun Mehta</h3><p class="text-blue-700 font-bold">NEET AIR 112</p><p class="text-gray-600">720/720 in Biology | 98%</p><div class="mt-3 bg-green-50 inline-block px-4 py-1 rounded-full text-sm"><i class="fas fa-flask"></i> Excellence Award</div></div>
+        <div class="bg-white rounded-2xl p-6 text-center shadow-xl hover:shadow-2xl transition hover-scale-grow"><img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-28 h-28 rounded-full mx-auto object-cover border-4 border-blue-500"><h3 class="font-bold text-2xl mt-3">Ananya Verma</h3><p class="text-blue-700 font-bold">CBSE 12th: 98.2%</p><p class="text-gray-600">School Topper | 100/100 Maths</p><div class="mt-3 bg-amber-50 inline-block px-4 py-1 rounded-full text-sm">📚 Merit Scholarship</div></div>
+      </div>
+      <div class="text-center mt-10 scroll-reveal"><span class="bg-blue-600 text-white px-6 py-2 rounded-full text-sm font-semibold shadow"><i class="fas fa-chart-line mr-2"></i> 150+ selections in IITs/NITs & AIIMS this year</span></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-12 scroll-reveal"><h2 class="text-3xl font-extrabold">💬 <span class="border-b-4 border-blue-500">Parents & Students</span> Love Us</h2></div>
+      <div class="grid md:grid-cols-2 gap-8 stagger-children">
+        <div class="bg-gray-50 p-7 rounded-2xl shadow-sm border-l-8 border-blue-500 hover:shadow-md transition hover-scale-grow"><i class="fas fa-quote-left text-blue-400 text-3xl mb-3"></i><p class="italic text-gray-700">“My daughter's confidence skyrocketed after joining Shikhar. The faculty's dedication is unmatched. She secured IIT Bombay. Grateful!”</p><div class="mt-4 font-bold">— Mrs. Sunita Agarwal</div><div class="flex text-yellow-400"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div>
+        <div class="bg-gray-50 p-7 rounded-2xl shadow-sm border-l-8 border-green-500 hover-scale-grow"><i class="fas fa-quote-left text-green-400 text-3xl mb-3"></i><p class="italic">“Regular doubt sessions and DPPs helped me jump from 450 to 670 in NEET. Best decision ever!”</p><div class="mt-4 font-bold">— Priyanka S. (NEET Aspirant)</div><div class="flex text-yellow-400">★★★★★</div></div>
+        <div class="bg-gray-50 p-7 rounded-2xl shadow-sm border-l-8 border-purple-500 hover-scale-grow"><i class="fas fa-chalkboard-user text-purple-400 text-3xl mb-3"></i><p class="italic">“Excellent study material and weekly tests. My son improved drastically in Physics. Highly recommended.”</p><div class="mt-4 font-bold">— Mr. Rajesh Kumar</div><div>⭐⭐⭐⭐⭐</div></div>
+        <div class="bg-gray-50 p-7 rounded-2xl shadow-sm border-l-8 border-orange-500 hover-scale-grow"><i class="fas fa-graduation-cap text-orange-400 text-3xl mb-3"></i><p class="italic">“I cracked JEE Advanced in first attempt, thanks to the mentorship and personal attention.”</p><div class="mt-4 font-bold">— Aditya J., IIT Roorkee</div><div>⭐⭐⭐⭐⭐</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACULTY PROFILES - All Male Professional Real Images -->
+  <section id="faculty" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-12 scroll-reveal"><h2 class="text-3xl font-extrabold">👨‍🏫 Meet Your Mentors</h2><p class="text-gray-500">IITians, PhDs & 15+ years experienced educators</p></div>
+      <div class="grid md:grid-cols-3 gap-8 stagger-children">
+        <!-- Faculty 1 - Professional Male Image -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group transition-all duration-300 hover:shadow-xl hover-scale-grow">
+          <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Dr. Sanjay Gupta - Physics Faculty" class="h-64 w-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/600x400/2563eb/ffffff?text=Dr.+Sanjay+Gupta'">
+          <div class="p-6">
+            <h3 class="font-bold text-2xl">Dr. Sanjay Gupta</h3>
+            <p class="text-blue-600 font-semibold">Physics HOD | Ex-IIT Faculty</p>
+            <p class="text-gray-600 mt-1">PhD from IIT Delhi | 15+ years, produced 200+ IITians</p>
+            <div class="flex items-center gap-2 mt-3 text-sm text-gray-500"><i class="fas fa-star text-yellow-500"></i><span>4.9 Rating (500+ students)</span></div>
+          </div>
+        </div>
+        <!-- Faculty 2 - Professional Male Image -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group transition-all duration-300 hover:shadow-xl hover-scale-grow">
+          <img src="https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Prof. Rajeev Sharma - Chemistry Expert" class="h-64 w-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/600x400/16a34a/ffffff?text=Prof.+Rajeev+Sharma'">
+          <div class="p-6">
+            <h3 class="font-bold text-2xl">Prof. Rajeev Sharma</h3>
+            <p class="text-blue-600">Chemistry Expert | IIT Bombay Alumnus</p>
+            <p class="text-gray-600 mt-1">Innovative teaching, 12+ years, 300+ selections in NEET/JEE</p>
+            <div class="flex items-center gap-2 mt-3 text-sm text-gray-500"><i class="fas fa-star text-yellow-500"></i><span>4.8 Rating</span></div>
+          </div>
+        </div>
+        <!-- Faculty 3 - Professional Male Image -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-lg group transition-all duration-300 hover:shadow-xl hover-scale-grow">
+          <img src="https://images.pexels.com/photos/2380794/pexels-photo-2380794.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Vikram Singh - Mathematics Expert" class="h-64 w-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://via.placeholder.com/600x400/d97706/ffffff?text=Vikram+Singh'">
+          <div class="p-6">
+            <h3 class="font-bold text-2xl">Vikram Singh</h3>
+            <p class="text-blue-600">Mathematics | Author & Mentor</p>
+            <p class="text-gray-600 mt-1">Ex-NIT Faculty | 18+ years, 500+ selections, Bestselling author</p>
+            <div class="flex items-center gap-2 mt-3 text-sm text-gray-500"><i class="fas fa-star text-yellow-500"></i><span>5.0 Rating (Exceptional)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="text-center mb-12 scroll-reveal"><h2 class="text-3xl font-extrabold">Why Shikhar is <span class="text-blue-600">India's Choice</span></h2></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
+        <div class="flex items-start gap-4 hover-scale-grow p-3 rounded-xl transition"><div class="bg-blue-100 p-3 rounded-xl text-blue-700 float-icon"><i class="fas fa-calendar-alt text-3xl"></i></div><div><h3 class="font-bold text-xl">15+ Years Legacy</h3><p class="text-gray-500">Trusted by 10,000+ students & parents</p></div></div>
+        <div class="flex items-start gap-4 hover-scale-grow p-3"><div class="bg-blue-100 p-3 rounded-xl float-icon"><i class="fas fa-user-friends text-3xl text-blue-700"></i></div><div><h3 class="font-bold text-xl">Limited Seats</h3><p class="text-gray-500">Max 25 students per batch for personalized focus</p></div></div>
+        <div class="flex items-start gap-4 hover-scale-grow p-3"><div class="bg-blue-100 p-3 rounded-xl float-icon"><i class="fas fa-chart-line text-3xl text-blue-700"></i></div><div><h3 class="font-bold text-xl">Proven Results</h3><p class="text-gray-500">85% students achieve top ranks yearly</p></div></div>
+        <div class="flex items-start gap-4 hover-scale-grow p-3"><div class="bg-blue-100 p-3 rounded-xl float-icon"><i class="fas fa-hand-holding-heart text-3xl text-blue-700"></i></div><div><h3 class="font-bold text-xl">Parent-Teacher Connect</h3><p class="text-gray-500">Monthly PTM & real-time progress</p></div></div>
+        <div class="flex items-start gap-4 hover-scale-grow p-3"><div class="bg-blue-100 p-3 rounded-xl float-icon"><i class="fas fa-laptop-code text-3xl text-blue-700"></i></div><div><h3 class="font-bold text-xl">Hybrid Learning</h3><p class="text-gray-500">Offline + live digital classes</p></div></div>
+        <div class="flex items-start gap-4 hover-scale-grow p-3"><div class="bg-blue-100 p-3 rounded-xl float-icon"><i class="fas fa-trophy text-3xl text-blue-700"></i></div><div><h3 class="font-bold text-xl">Scholarship Tests</h3><p class="text-gray-500">Merit & need-based up to 100% waiver</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BATCH TIMINGS + FEE + SCHOLARSHIP -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-5">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-white rounded-2xl p-7 shadow-md scroll-reveal"><h3 class="text-2xl font-bold border-l-4 border-blue-500 pl-4"><i class="far fa-clock mr-2"></i> Batch Timings</h3><ul class="mt-5 space-y-3 text-gray-700"><li><i class="fas fa-sun text-yellow-500 w-6"></i> JEE/NEET Regular: 7:30 AM – 12:30 PM</li><li><i class="fas fa-moon text-indigo-500"></i> Evening Batches: 4:00 PM – 7:30 PM</li><li><i class="fas fa-calendar-week text-green-600"></i> Weekend Foundation: Sat-Sun 9 AM – 1 PM</li><li><i class="fas fa-rocket text-red-500"></i> Crash Course (Apr-May): Flexible</li></ul></div>
+        <div class="bg-white rounded-2xl p-7 shadow-md scroll-reveal"><h3 class="text-2xl font-bold border-l-4 border-green-500 pl-4">💰 Affordable Fee Structure</h3><div class="mt-4 space-y-2"><div class="flex justify-between border-b py-2"><span class="font-semibold">JEE/NEET 2 Year</span><span>₹1,25,000+GST</span></div><div class="flex justify-between border-b py-2"><span>NEET Dropper</span><span>₹98,000</span></div><div class="flex justify-between border-b py-2"><span>Foundation (8-10)</span><span>₹65,000</span></div><div class="flex justify-between"><span>Board Crash Course</span><span>₹28,000</span></div><p class="text-sm text-gray-500 mt-3"><i class="fas fa-rupee-sign"></i> EMI available • Early bird discount 15%</p></div></div>
+        <div class="md:col-span-2 bg-gradient-to-r from-blue-700 to-indigo-700 rounded-2xl p-7 text-white shadow-xl scroll-reveal"><div class="flex flex-col md:flex-row justify-between items-center"><div><h3 class="text-2xl font-bold">🏅 Scholarship Cum Admission Test (SCAT)</h3><p class="mt-1">Up to 100% fee waiver based on merit. Limited scholarships, register now!</p></div><button onclick="openDemoModal()" class="mt-4 md:mt-0 bg-yellow-400 text-blue-900 px-7 py-2 rounded-full font-bold shadow-lg hover:shadow-xl transition btn-pulse">Apply for Scholarship →</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO CLASS BANNER -->
+  <section class="py-14 bg-blue-600 text-white text-center relative overflow-hidden"><div class="absolute inset-0 shimmer-bg opacity-20"></div><div class="relative z-10 max-w-3xl mx-auto px-5"><i class="fas fa-chalkboard-user text-5xl mb-3 float-icon"></i><h2 class="text-3xl font-bold">🔥 Reserve Your Free Demo Class Now!</h2><p class="mt-2">Limited seats for live demo. Get counseling & detailed roadmap.</p><button onclick="openDemoModal()" class="mt-5 bg-white text-blue-700 px-8 py-3 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl transition btn-pulse">Claim Your Free Demo →</button></div></section>
+
+  <!-- VIDEO + STUDY MATERIAL PREVIEW -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-12">
+      <div class="scroll-reveal"><h3 class="text-2xl font-bold mb-5"><i class="fas fa-play-circle text-blue-600 mr-2"></i> Video Lecture Preview</h3><div class="grid grid-cols-2 gap-4"><div class="bg-gray-100 rounded-xl p-4 text-center cursor-pointer hover:bg-blue-50 transition hover-scale-grow"><i class="fas fa-play-circle text-4xl text-blue-600"></i><p class="font-medium mt-2">Kinematics Masterclass</p><span class="text-xs">Free Preview</span></div><div class="bg-gray-100 rounded-xl p-4 text-center hover-scale-grow"><i class="fas fa-atom text-4xl text-blue-600"></i><p>Organic Chemistry Trick</p><span class="text-xs">15 mins</span></div><div class="bg-gray-100 rounded-xl p-4 text-center hover-scale-grow"><i class="fas fa-chart-line text-4xl text-blue-600"></i><p>Calculus Shortcuts</p><span class="text-xs">Watch demo</span></div></div></div>
+      <div class="scroll-reveal"><h3 class="text-2xl font-bold mb-5"><i class="fas fa-book-open text-green-600 mr-2"></i> Study Material Showcase</h3><div class="flex flex-wrap gap-3"><img src="https://images.pexels.com/photos/5904931/pexels-photo-5904931.jpeg?auto=compress&cs=tinysrgb&w=200&h=150&fit=crop" class="w-28 h-28 rounded-lg shadow object-cover hover-scale-grow" onerror="this.src='https://via.placeholder.com/200x150/3b82f6/ffffff?text=Study+Material'"><img src="https://images.pexels.com/photos/4145190/pexels-photo-4145190.jpeg?auto=compress&cs=tinysrgb&w=200&h=150&fit=crop" class="w-28 h-28 rounded-lg shadow object-cover hover-scale-grow" onerror="this.src='https://via.placeholder.com/200x150/10b981/ffffff?text=Practice+Sheets'"><div class="bg-blue-50 p-3 rounded-xl"><p>✅ 5000+ Practice Qs<br>✅ DPPs + Previous Year<br>✅ Mock Test Series</p></div></div></div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-5"><h2 class="text-3xl font-bold text-center mb-10 scroll-reveal">❓ Frequently Asked Questions</h2><div id="faq-list" class="space-y-4"></div></div>
+  </section>
+
+  <!-- BLOG TIPS SECTION -->
+  <section class="py-20 bg-white"><div class="max-w-7xl mx-auto px-5"><h2 class="text-3xl font-bold text-center scroll-reveal">📝 Exam Success Tips</h2><div class="grid md:grid-cols-2 gap-7 mt-10 stagger-children"><div class="border rounded-2xl p-6 shadow-sm hover-scale-grow"><i class="fas fa-lightbulb text-yellow-500 text-3xl"></i><h3 class="font-bold text-xl mt-2">How to Crack NEET in 6 Months?</h3><p class="text-gray-600">Smart revision plan, time management & mock strategies from toppers.</p><a href="#" class="text-blue-600 text-sm mt-2 inline-block">Read more →</a></div><div class="border rounded-2xl p-6 shadow-sm hover-scale-grow"><i class="fas fa-brain text-purple-500 text-3xl"></i><h3 class="font-bold text-xl">JEE Main: 90+ percentile in Maths</h3><p class="text-gray-600">Master calculus & algebra with daily practice routine.</p><a href="#" class="text-blue-600 text-sm mt-2 inline-block">Read more →</a></div></div></div></section>
+
+  <!-- CONTACT FORM + MAP - Updated contact number -->
+  <section id="contact" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-10">
+      <div class="scroll-reveal">
+        <h3 class="text-2xl font-bold mb-4">✉️ Get Expert Advice</h3>
+        <form id="contactForm" class="space-y-4">
+          <input type="text" placeholder="Full Name" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-300" required>
+          <input type="email" placeholder="Email ID" class="w-full p-3 border rounded-xl" required>
+          <input type="tel" placeholder="Mobile" class="w-full p-3 border rounded-xl">
+          <textarea rows="3" placeholder="Your Query" class="w-full p-3 border rounded-xl"></textarea>
+          <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold w-full shadow hover:bg-blue-700 transition btn-pulse">Send Message</button>
+        </form>
+      </div>
+      <div class="scroll-reveal">
+        <h3 class="text-2xl font-bold mb-4">📍 Visit Our Center</h3>
+        <iframe class="w-full h-64 rounded-xl shadow-lg" src="https://maps.google.com/maps?q=Connaught%20Place%20New%20Delhi&t=&z=13&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+        <p class="mt-2 text-gray-600">Shikhar Institute, CP, New Delhi - 110001</p>
+        <p class="mt-2 text-blue-600 font-semibold"><i class="fas fa-phone-alt"></i> +91 7897464377</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA BANNER -->
+  <section class="bg-indigo-900 py-12 text-white text-center"><div class="max-w-3xl mx-auto"><h3 class="text-2xl font-bold">🚀 Admissions Open for 2025-26 | Secure Your Seat!</h3><button onclick="openDemoModal()" class="mt-4 bg-white text-indigo-800 px-8 py-2 rounded-full font-bold shadow-lg btn-pulse">Enquire Now</button></div></section>
+
+  <!-- FOOTER - Updated contact number -->
+  <footer class="bg-gray-900 text-gray-300 py-12">
+    <div class="max-w-7xl mx-auto px-5 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div><h4 class="text-white font-bold text-xl">शिखर Coaching</h4><p>Since 2009 | India's most trusted institute</p></div>
+      <div><h4 class="text-white">Quick Links</h4><ul class="space-y-1"><li><a href="#courses">Courses</a></li><li><a href="#results">Results</a></li><li>Scholarship</li></ul></div>
+      <div><h4 class="text-white">Contact</h4><p><i class="fas fa-phone-alt"></i> +91 7897464377</p><p><i class="fas fa-envelope"></i> hello@shikhar.com</p></div>
+      <div><h4 class="text-white">Follow Us</h4><div class="flex gap-4 text-2xl"><i class="fab fa-instagram"></i><i class="fab fa-youtube"></i><i class="fab fa-facebook"></i></div></div>
+    </div>
+    <div class="text-center text-sm pt-8 border-t border-gray-800 mt-6">© 2025 Shikhar Coaching Institute. All rights reserved.</div>
+  </footer>
+
+  <!-- STICKY BOTTOM CTA + WHATSAPP - Updated WhatsApp number -->
+  <div class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 shadow-2xl z-40 flex justify-around py-2 md:hidden">
+    <button onclick="openDemoModal()" class="flex flex-col items-center text-blue-700 font-bold animate-pulse"><i class="fas fa-chalkboard-user text-xl"></i><span class="text-xs">Demo</span></button>
+    <a href="https://wa.me/917897464377?text=Hello%2C%20I%20want%20demo" target="_blank" class="flex flex-col items-center text-green-600"><i class="fab fa-whatsapp text-xl"></i><span>WhatsApp</span></a>
+    <a href="tel:+917897464377" class="flex flex-col items-center"><i class="fas fa-phone-alt"></i><span>Call</span></a>
+  </div>
+  <a href="https://wa.me/917897464377?text=Admission%20Inquiry" target="_blank" class="fixed bottom-6 right-4 bg-green-500 text-white p-3 rounded-full shadow-xl z-50 whatsapp-float hidden md:flex"><i class="fab fa-whatsapp text-2xl"></i></a>
+
+  <!-- MODAL LEAD CAPTURE -->
+  <div id="demoModal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center backdrop-blur-sm"><div class="bg-white rounded-2xl max-w-md w-full mx-4 p-6 relative"><button onclick="closeDemoModal()" class="absolute top-3 right-4 text-gray-500 text-2xl">&times;</button><h3 class="text-2xl font-bold">📘 Free Demo Class</h3><p class="text-gray-500">Fill details, counselor will call</p><form id="leadForm"><input type="text" placeholder="Student Name" class="w-full border p-3 rounded-lg mt-3" required><input type="tel" placeholder="Mobile Number" class="w-full border p-3 rounded-lg mt-2" required><input type="email" placeholder="Email" class="w-full border p-3 rounded-lg mt-2"><select class="w-full border p-3 rounded-lg mt-2"><option>JEE</option><option>NEET</option><option>Foundation</option></select><button type="submit" class="bg-blue-600 w-full text-white py-3 rounded-lg mt-4 font-bold">Submit & Get Callback</button></form></div></div>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    function openDemoModal() { document.getElementById('demoModal').style.display = 'flex'; document.getElementById('demoModal').classList.remove('hidden'); }
+    function closeDemoModal() { document.getElementById('demoModal').style.display = 'none'; document.getElementById('demoModal').classList.add('hidden'); }
+
+    document.getElementById('leadForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('✅ Thank you! Our academic counselor will contact you shortly for demo class.'); closeDemoModal(); });
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('Message sent! We will reach you soon.'); e.target.reset(); });
+
+    // FAQ dynamic
+    const faqData = [{q:"What is the batch strength?",a:"Maximum 25 students per batch to ensure individual attention."},{q:"Is there any scholarship for meritorious students?",a:"Yes, SCAT exam provides up to 100% scholarship based on performance."},{q:"Do you provide online classes?",a:"Absolutely! Hybrid mode available: offline + live online classes."},{q:"How to take a demo class?",a:"Simply click 'Book Free Demo' button and our team will schedule a demo session."}];
+    const faqContainer = document.getElementById('faq-list');
+    faqData.forEach(item => { const div = document.createElement('div'); div.className = 'bg-white rounded-xl shadow-sm border'; div.innerHTML = `<div class="faq-question flex justify-between items-center p-5 cursor-pointer font-semibold text-gray-800">${item.q}<i class="fas fa-chevron-down transition-transform duration-200"></i></div><div class="faq-answer px-5 pb-5 text-gray-600">${item.a}</div>`; faqContainer.appendChild(div); });
+    document.querySelectorAll('.faq-question').forEach(btn => { btn.addEventListener('click', () => btn.classList.toggle('active')); });
+
+    // Scroll Reveal Observer
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+    document.querySelectorAll('.stagger-children').forEach(el => revealObserver.observe(el));
+
+    // Counter animation
+    const counters = document.querySelectorAll('.counter-value');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.getAttribute('data-target'));
+          let current = 0;
+          const increment = target / 50;
+          const updateCounter = () => {
+            current += increment;
+            if (current < target) {
+              el.innerText = Math.ceil(current);
+              requestAnimationFrame(updateCounter);
+            } else {
+              el.innerText = target;
+            }
+          };
+          updateCounter();
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(counter => counterObserver.observe(counter));
+
+    // Initial trigger
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.scroll-reveal').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('revealed');
+      });
+      document.querySelectorAll('.stagger-children').forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) el.classList.add('revealed');
+      });
+    });
+  </script>
+</body>
+</html>
